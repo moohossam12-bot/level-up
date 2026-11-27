@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0912">
+  <meta name="description" content="مساحتك الشخصية للتحديات اليومية والتركيز والتطوير الذاتي والألعاب العقلية.">
+  <title>رحلة التطور | Level Up</title>
+  <link rel="stylesheet" href="project.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="project.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="#" class="brand" data-page="home">
+        <span class="brand-icon">L</span>
+        <span>LEVEL<span class="purple">UP</span></span>
+      </a>
+
+      <p class="nav-heading">القائمة الرئيسية</p>
+      <nav class="navigation">
+        <button class="nav-link active" data-page="home">⌂ <span>الرئيسية</span></button>
+        <button class="nav-link" data-page="daily">✦ <span>التحديات اليومية</span></button>
+        <button class="nav-link" data-page="focus">◷ <span>مساحة التركيز</span></button>
+        <button class="nav-link" data-page="religion">☾ <span>المساحة الدينية</span></button>
+        <button class="nav-link" data-page="games">♟ <span>الألعاب العقلية</span></button>
+        <button class="nav-link" data-page="weekly">▦ <span>التحديات الأسبوعية</span></button>
+        <button class="nav-link" data-page="monthly">🏆 <span>التحدي الشهري</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="mini-profile">
+          <div class="avatar" id="avatar">؟</div>
+          <div class="profile-copy">
+            <strong id="profile-name">زائر</strong>
+            <small id="profile-status">وضع التجربة</small>
+          </div>
+        </div>
+        <button class="btn btn-outline full" id="auth-open">تسجيل الدخول</button>
+        <button class="btn btn-outline full hidden" id="logout-btn">تسجيل الخروج</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="menu-toggle" aria-label="فتح القائمة">☰</button>
+        <div>
+          <p class="eyebrow">مساحتك الخاصة للنمو</p>
+          <h1 id="page-heading">الرئيسية</h1>
+        </div>
+        <button class="user-button" id="top-auth">دخول / حساب جديد</button>
+      </header>
+
+      <div id="auth-notice" class="notice hidden"></div>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-content">
+            <span class="pill">✦ ابدأ رحلتك اليوم</span>
+            <h2>كل يوم فرصة<br>لتصبح <span class="gradient-text">أفضل.</span></h2>
+            <p>خطوات صغيرة اليوم، تصنع فرقًا كبيرًا في مستقبلك. اختر تحديك وابدأ الآن.</p>
+            <button class="btn btn-primary" data-page="daily">ابدأ تحدي اليوم ←</button>
+          </div>
+          <div class="hero-orb" aria-hidden="true">
+            <span>✦</span><div class="orb-ring"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-icon violet">✦</span>
+            <p>إجمالي النقاط</p>
+            <strong id="points-total">0</strong>
+            <small>نقاط إنجازك</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon green">✓</span>
+            <p>مهام مكتملة اليوم</p>
+            <strong id="tasks-total">0 / 5</strong>
+            <small>تقدمك اليومي</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon orange">◷</span>
+            <p>وقت التركيز</p>
+            <strong id="focus-total">0</strong>
+            <small>دقائق مكتملة</small>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon pink">♛</span>
+            <p>أيام النشاط</p>
+            <strong id="streak-total">0</strong>
+            <small>أيام سجلت فيها إنجازًا</small>
+          </article>
+        </div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">خطتك الحالية</p><h2>تحديات اليوم</h2></div>
+          <button class="text-btn" data-page="daily">عرض الكل ←</button>
+        </div>
+        <div id="home-tasks" class="task-list"></div>
+
+        <div class="section-heading">
+          <div><p class="eyebrow">اكتشف مساحتك</p><h2>طوّر نفسك من هنا</h2></div>
+        </div>
+        <div class="feature-grid">
+          <button class="feature-card" data-page="focus"><span>◷</span><strong>مساحة التركيز</strong><small>أنجز دون تشتيت</small></button>
+          <button class="feature-card" data-page="religion"><span>☾</span><strong>المساحة الدينية</strong><small>ذكر وطمأنينة</small></button>
+          <button class="feature-card" data-page="games"><span>♟</span><strong>الألعاب العقلية</strong><small>درّب عقلك</small></button>
+          <button class="feature-card" data-page="weekly"><span>▦</span><strong>التحدي الأسبوعي</strong><small>استمر في التقدم</small></button>
+          <button class="feature-card" data-page="monthly"><span>🏆</span><strong>التحدي الشهري</strong><small>حقق هدفًا أكبر</small></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-daily">
+        <div class="page-intro"><span class="pill">تحديات يومية</span><h2>اجعل اليوم يستحق.</h2><p>أنجز المهام واحدة تلو الأخرى، وستحصل على نقاط لكل إنجاز.</p></div>
+        <div class="progress-card">
+          <div class="progress-label"><span>إنجاز اليوم</span><strong id="daily-progress-label">0%</strong></div>
+          <div class="progress-track"><div id="daily-progress-bar" class="progress-fill"></div></div>
+        </div>
+        <div id="daily-tasks" class="task-list"></div>
+      </section>
+
+      <section class="page" id="page-focus">
+        <div class="page-intro"><span class="pill">Focus Space</span><h2>ركّز على ما يهمك.</h2><p>اختر مهمة، واضبط وقتك، وابدأ جلسة تركيز جديدة.</p></div>
+        <div class="focus-card">
+          <label for="focus-task">ما المهمة التي ستعمل عليها؟</label>
+          <input id="focus-task" type="text" placeholder="مثال: مذاكرة الرياضيات">
+          <div class="timer-settings">
+            <button class="timer-preset selected" data-minutes="25">25 دقيقة</button>
+            <button class="timer-preset" data-minutes="15">15 دقيقة</button>
+            <button class="timer-preset" data-minutes="5">5 دقائق</button>
+          </div>
+          <div class="timer-circle"><div><strong id="timer-display">25:00</strong><span id="timer-status">جاهز للتركيز</span></div></div>
+          <div class="timer-actions">
+            <button class="btn btn-primary" id="timer-start">ابدأ التركيز</button>
+            <button class="btn btn-outline" id="timer-reset">إعادة ضبط</button>
+          </div>
+          <p class="muted">تُضاف دقائق التركيز عند إكمال الجلسة فقط.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-religion">
+        <div class="page-intro"><span class="pill">سكينة وطمأنينة</span><h2>لحظات من الذكر.</h2><p>مساحة شخصية للأذكار والتسبيح ومتابعة العبادات.</p></div>
+        <div class="religion-grid">
+          <article class="content-card">
+            <span class="large-icon">☾</span><h3>عداد التسبيح</h3>
+            <p class="muted">سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.</p>
+            <strong class="counter-number" id="tasbeeh-count">0</strong>
+            <div class="button-row"><button class="btn btn-primary" id="tasbeeh-add">تسبيحة +1</button><button class="btn btn-outline" id="tasbeeh-reset">إعادة</button></div>
+          </article>
+          <article class="content-card">
+            <span class="large-icon">✧</span><h3>أذكار مختارة</h3>
+            <div class="dhikr-list">
+              <p>سبحان الله وبحمده.</p>
+              <p>أستغفر الله وأتوب إليه.</p>
+              <p>اللهم صل وسلم على نبينا محمد.</p>
+              <p>لا حول ولا قوة إلا بالله.</p>
+            </div>
+            <p class="muted">هذه أذكار عامة، وليست قائمة كاملة بأذكار الصباح والمساء.</p>
+          </article>
+          <article class="content-card">
+            <span class="large-icon">✓</span><h3>متابعتي اليوم</h3>
+            <label class="check-row"><input type="checkbox" data-habit="prayer"> متابعة الصلوات</label>
+            <label class="check-row"><input type="checkbox" data-habit="quran"> قراءة القرآن</label>
+            <label class="check-row"><input type="checkbox" data-habit="adhkar"> الأذكار</label>
+            <label class="check-row"><input type="checkbox" data-habit="good"> عمل صالح</label>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="page-games">
+        <div class="page-intro"><span class="pill">Brain Training</span><h2>درّب عقلك كل يوم.</h2><p>ابدأ بلعبة الذاكرة، ثم وسّع تحدياتك مع تطور الموقع.</p></div>
+        <article class="content-card memory-card">
+          <span class="large-icon">🧠</span><h3>لعبة الذاكرة</h3>
+          <p class="muted">اعثر على جميع أزواج الرموز المتطابقة.</p>
+          <div class="game-meta"><span>الحركات: <strong id="moves-count">0</strong></span><span>الأزواج: <strong id="pairs-count">0 / 6</strong></span></div>
+          <div class="memory-grid" id="memory-grid"></div>
+          <button class="btn btn-primary" id="memory-restart">لعبة جديدة</button>
+          <p id="game-message" class="muted" aria-live="polite">اضغط على بطاقتين لبدء اللعب.</p>
+        </article>
+      </section>
+
+      <section class="page" id="page-weekly">
+        <div class="page-intro"><span class="pill">7 أيام من التقدم</span><h2>تحديك لهذا الأسبوع.</h2><p>اختر أهدافًا قابلة للتحقيق، واحتفل بتقدمك خطوة بخطوة.</p></div>
+        <div id="weekly-challenges" class="challenge-grid"></div>
+      </section>
+
+      <section class="page" id="page-monthly">
+        <div class="page-intro"><span class="pill">هدف الشهر</span><h2>إنجاز كبير يبدأ بخطوة.</h2><p>اختر تحديًا شهريًا، وسجل تقدمك بانتظام.</p></div>
+        <div id="monthly-challenges" class="challenge-grid"></div>
+      </section>
+
+      <footer class="footer"><span>LEVEL UP</span><p>طوّر نفسك، يومًا بعد يوم.</p></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="modal">
+      <button class="modal-close" id="auth-close" aria-label="إغلاق">×</button>
+      <span class="brand-icon">L</span>
+      <h2 id="auth-title">ابدأ رحلتك</h2>
+      <p class="muted" id="auth-description">سجّل الدخول لحسابك أو أنشئ حسابًا جديدًا.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="login">تسجيل الدخول</button>
+        <button class="auth-tab" data-auth-mode="signup">إنشاء حساب</button>
+      </div>
+      <form id="auth-form">
+        <label for="auth-email">البريد الإلكتروني</label>
+        <input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
+        <label for="auth-password">كلمة المرور</label>
+        <input id="auth-password" type="password" autocomplete="current-password" minlength="8" required placeholder="8 أحرف على الأقل">
+        <label id="name-label" class="hidden" for="auth-name">اسم العرض</label>
+        <input id="auth-name" class="hidden" type="text" maxlength="40" autocomplete="nickname" placeholder="اسمك">
+        <button class="btn btn-primary full" id="auth-submit" type="submit">تسجيل الدخول</button>
+        <p id="auth-message" class="auth-message" aria-live="polite"></p>
+      </form>
+      <p class="muted tiny">لا تشارك كلمة مرورك مع أي شخص.</p>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
